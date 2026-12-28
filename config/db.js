@@ -47,3 +47,14 @@ export const mysql_audit_log = mysql.createPool({
     connectionLimit: 10,
     queueLimit: 0
 });
+
+export const mysql_cybercafe = mysql.createPool({
+    host: process.env.MYSQL_HOST,
+    user: process.env.MYSQL_USERNAME,
+    password: process.env.MYSQL_PASSWORD,
+    database: "libswu_cybercafe",
+    port: process.env.MYSQL_PORT ? parseInt(process.env.MYSQL_PORT) : 3306,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
+});
