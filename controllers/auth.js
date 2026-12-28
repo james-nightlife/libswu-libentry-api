@@ -4,6 +4,7 @@ import { passwordSave } from '../services/password-save.js';
 import { passwordValidate } from '../services/password-validation.js';
 import { authenticate } from 'ldap-authentication';
 import { gateValidation } from '../services/gateValidation.js';
+import { cyberCafeInsert } from '../services/cyberCafe.js';
 
 export const authenticateUser = async (req, res, next) => {
     const { username, password, service } = req.body;
@@ -50,6 +51,10 @@ export const authenticateUser = async (req, res, next) => {
         //console.log("Fetched User:", user);
         response.user = user;
         response.gate = await gateValidation(user);
+    }
+
+    if(service === 'cybercafe'){
+        await cyberCafeInsert(username);
     }
 
     if(service === 'visitor_admin'){
