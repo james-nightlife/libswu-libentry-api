@@ -1,7 +1,7 @@
 import { mysql_cybercafe } from '../config/db.js' ;
 
 export const cyberCafeInsert = async (username) => {
-    const [rows] = await pool.execute(
+    const [rows] = await mysql_cybercafe.execute(
         `SELECT 1 FROM cybercafe_log
         WHERE username = ? AND sign_in_time >= CURDATE()
         LIMIT 1`,
@@ -14,7 +14,7 @@ export const cyberCafeInsert = async (username) => {
     throw err;
   }
 
-  await pool.execute(
+  await mysql_cybercafe.execute(
     "INSERT INTO cybercafe_log (username, sign_in_time) VALUES (?, NOW())",
     [username]
   );
