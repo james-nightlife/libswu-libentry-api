@@ -54,7 +54,15 @@ export const authenticateUser = async (req, res, next) => {
     }
 
     if(service === 'cybercafe'){
-        await cyberCafeInsert(username);
+        try {
+            await cyberCafeInsert(username);
+        }catch(err) {
+            if (err.code === "ALREADY_SIGNED_IN") {
+                return res.status(409).json({ error: err.message });
+            }
+            console.error(err);
+            res.status(500).json({ error: "Database error" });
+        }
     }
 
     if(service === 'visitor_admin'){
